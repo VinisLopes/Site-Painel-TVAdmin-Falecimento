@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Mural de Homenagens • Modo TV</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="tv-page">
+  <header class="tv-topbar">
+    <div class="tv-chip">
+      Mural de Homenagens • <span id="tvSalaLabel">Modo TV</span>
+    </div>
+    <div class="tv-chip">
+      Visualização apenas para TVs do velório
+    </div>
+  </header>
+
+  <main class="tv-main">
+    <!-- Card principal -->
+    <section class="tv-card">
+      <div>
+        <div class="tv-title" id="tvTitulo">Mural de exemplo – Dona Maria</div>
+        <div class="tv-dates" id="tvDatas">1942 • 2024</div>
+      </div>
+
+      <div class="tv-body">
+        <div class="tv-body-label">Aguardando homenagens</div>
+        <div class="tv-message" id="tvMensagem">
+          Assim que a família enviar mensagens, fotos ou vídeos para este mural,
+          elas aparecerão aqui automaticamente em sequência.
+        </div>
+      </div>
+
+      <p style="margin-top:14px;font-size:12px;color:#9ca3af;">
+        As homenagens são exibidas em sequência automaticamente.
+        Esta tela é otimizada para TVs e TOTEMs no dia do velório.
+      </p>
+    </section>
+
+    <!-- Lateral com resumo -->
+    <aside class="tv-side">
+      <div class="tv-side-card">
+        <div class="tv-side-title">Resumo do mural</div>
+        <div style="font-size:12px;color:#e5e7eb;" id="tvResumoNome">
+          Homenagem enviada pela família para Dona Maria.
+        </div>
+        <div class="tv-side-row" style="margin-top:8px;">
+          <span class="tv-pill">Total: <span id="tvTotal">0</span></span>
+          <span class="tv-pill">Textos: <span id="tvTextos">0</span></span>
+          <span class="tv-pill">Fotos: <span id="tvFotos">0</span></span>
+          <span class="tv-pill">Vídeos: <span id="tvVideos">0</span></span>
+        </div>
+        <div class="tv-timer" id="tvTimerInfo">
+          Próxima homenagem em alguns segundos após o recebimento.
+        </div>
+      </div>
+
+      <div class="tv-side-card">
+        <div class="tv-side-title">Informações técnicas</div>
+        <div class="tv-count" id="tvInfoTecnica">
+          Este é um modo TV de demonstração. Em produção, os dados podem ser lidos do
+          mesmo servidor usado pela área da família, atualizando em tempo real.
+        </div>
+      </div>
+    </aside>
+  </main>
+
+<script>
+// Lê parâmetros da URL
+const params = new URLSearchParams(window.location.search);
+const muralId = params.get('id') || 'demo-1';
+const tvSala = params.get('tv') || '1';
+
+// Mural de exemplo (pode ser substituído depois por dados reais)
+const MURAL_EXEMPLO = {
+  id: 'demo-1',
+  nome: 'Mural de exemplo – Dona Maria',
+  pessoa: 'Dona Maria',
+  datas: '1942 • 2024',
+  total: 0,
+  textos: 0,
+  fotos: 0,
+  videos: 0
+};
+
+document.getElementById('tvSalaLabel').textContent = `Sala ${tvSala}`;
+document.getElementById('tvTitulo').textContent = MURAL_EXEMPLO.nome;
+document.getElementById('tvDatas').textContent = MURAL_EXEMPLO.datas;
+document.getElementById('tvResumoNome').textContent =
+  `Homenagem criada pela família para ${MURAL_EXEMPLO.pessoa}.`;
+
+// Contadores
+document.getElementById('tvTotal').textContent  = MURAL_EXEMPLO.total;
+document.getElementById('tvTextos').textContent = MURAL_EXEMPLO.textos;
+document.getElementById('tvFotos').textContent  = MURAL_EXEMPLO.fotos;
+document.getElementById('tvVideos').textContent = MURAL_EXEMPLO.videos;
+
+// Aqui depois você pode buscar homenagens reais do localStorage ou API
+// e trocar o conteúdo de #tvMensagem de tempos em tempos.
+</script>
+</body>
+</html>

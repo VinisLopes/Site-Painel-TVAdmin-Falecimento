@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Mural de Homenagens • Painel das TVs</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="app-header-left">
+        <div class="app-logo">TV</div>
+        <div>
+          <div class="app-title">Mural de Homenagens</div>
+          <div class="app-subtitle">Painel das TVs do velório</div>
+        </div>
+      </div>
+      <div>
+        <button class="btn btn-outline">Controle local das salas</button>
+        <button class="btn btn-danger" onclick="window.location.href='index.html'">Sair</button>
+      </div>
+    </header>
+
+    <main class="panel-layout">
+      <!-- Coluna das salas -->
+      <section class="card rooms-card">
+        <h2>Salas de velório e TVs</h2>
+        <p>Escolha qual mural será exibido em cada sala. Para o teste, usamos um mural de exemplo.</p>
+
+        <div id="roomsContainer">
+          <!-- Sala 1 -->
+          <div class="room-item">
+            <div class="room-header">
+              <div>
+                <div class="room-title">Sala 1 • TV principal</div>
+                <div class="room-sub" id="status-sala-1">Nenhum mural selecionado ainda.</div>
+              </div>
+              <div class="room-tv-tag">TV 01</div>
+            </div>
+            <div class="room-controls">
+              <div class="room-select">
+                <select class="select" data-select-sala="1">
+                  <option value="">Selecionar mural...</option>
+                </select>
+              </div>
+              <button class="btn btn-outline" data-detalhes="1">Ver detalhes</button>
+            </div>
+          </div>
+
+          <!-- Sala 2 -->
+          <div class="room-item">
+            <div class="room-header">
+              <div>
+                <div class="room-title">Sala 2 • TV de apoio</div>
+                <div class="room-sub" id="status-sala-2">Nenhum mural selecionado ainda.</div>
+              </div>
+              <div class="room-tv-tag">TV 02</div>
+            </div>
+            <div class="room-controls">
+              <div class="room-select">
+                <select class="select" data-select-sala="2">
+                  <option value="">Selecionar mural...</option>
+                </select>
+              </div>
+              <button class="btn btn-outline" data-detalhes="2">Ver detalhes</button>
+            </div>
+          </div>
+
+          <!-- Sala 3 -->
+          <div class="room-item">
+            <div class="room-header">
+              <div>
+                <div class="room-title">Sala 3 • Espaço alternativo</div>
+                <div class="room-sub" id="status-sala-3">Nenhum mural selecionado ainda.</div>
+              </div>
+              <div class="room-tv-tag">TV 03</div>
+            </div>
+            <div class="room-controls">
+              <div class="room-select">
+                <select class="select" data-select-sala="3">
+                  <option value="">Selecionar mural...</option>
+                </select>
+              </div>
+              <button class="btn btn-outline" data-detalhes="3">Ver detalhes</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Coluna de detalhes -->
+      <section class="card details-card" id="detailsCard">
+        <div class="details-header-top">
+          <div>
+            <div class="details-title" id="detailsTitle">Nenhum mural selecionado</div>
+            <div class="details-sub" id="detailsSub">
+              Escolha um mural em alguma TV para ver os detalhes.
+            </div>
+          </div>
+          <span class="badge-green" id="detailsBadge" style="display:none;">
+            <span>✔</span> TV selecionada
+          </span>
+        </div>
+
+        <div class="details-main" id="detailsMain" style="display:none;">
+          <div class="details-line">
+            <span>Homenagem:</span> <span id="detNomeMural"></span>
+          </div>
+          <div class="details-line" id="detDatas"></div>
+          <div class="details-meta" id="detCriadoAtualizado"></div>
+        </div>
+
+        <div class="details-footer" id="detailsFooter" style="display:none;">
+          <div class="counter-row">
+            <div class="counter-pill">Total: <span id="detTotal">0</span></div>
+            <div class="counter-pill">Textos: <span id="detTextos">0</span></div>
+            <div class="counter-pill">Fotos: <span id="detFotos">0</span></div>
+            <div class="counter-pill">Vídeos: <span id="detVideos">0</span></div>
+          </div>
+          <div class="details-actions">
+            <button class="btn btn-outline" id="btnVerFamilia">Ver mural na área da família</button>
+            <button class="btn btn-primary" id="btnModoTv">Abrir modo TV</button>
+          </div>
+        </div>
+
+        <p style="margin-top:14px;font-size:11px;color:#94a3b8;">
+          Este painel é um protótipo local. Murais e homenagens podem ser lidos do
+          <strong>mesmo armazenamento</strong> usado na área da família ou de um servidor em produção.
+        </p>
+      </section>
+    </main>
+  </div>
+
+<script>
+// Mural de exemplo (fixo, só para testes)
+const MURAL_EXEMPLO = {
+  id: 'demo-1',
+  nome: 'Mural de exemplo – Dona Maria',
+  criadoEm: '18/11/2025, 20:30:47',
+  atualizadoEm: '18/11/2025, 20:30:47',
+  anos: '1942 • 2024',
+  total: 0,
+  textos: 0,
+  fotos: 0,
+  videos: 0
+};
+
+const seletores = document.querySelectorAll('[data-select-sala]');
+seletores.forEach(sel => {
+  // apenas uma opção de teste
+  const opt = document.createElement('option');
+  opt.value = MURAL_EXEMPLO.id;
+  opt.textContent = MURAL_EXEMPLO.nome;
+  sel.appendChild(opt);
+
+  sel.addEventListener('change', () => {
+    const sala = sel.getAttribute('data-select-sala');
+    const status = document.getElementById(`status-sala-${sala}`);
+    if(sel.value){
+      status.textContent = `Mural selecionado: ${MURAL_EXEMPLO.nome}`;
+      atualizarDetalhes(sala);
+    }else{
+      status.textContent = 'Nenhum mural selecionado ainda.';
+      limparDetalhes();
+    }
+  });
+});
+
+function atualizarDetalhes(salaId){
+  document.getElementById('detailsTitle').textContent = MURAL_EXEMPLO.nome;
+  document.getElementById('detailsSub').textContent =
+    `Atualmente vinculado à TV ${salaId} em uma sala de velório.`;
+  document.getElementById('detailsBadge').style.display = 'inline-flex';
+
+  document.getElementById('detailsMain').style.display = 'block';
+  document.getElementById('detailsFooter').style.display = 'flex';
+
+  document.getElementById('detNomeMural').textContent = 'Dona Maria';
+  document.getElementById('detDatas').textContent = MURAL_EXEMPLO.anos;
+  document.getElementById('detCriadoAtualizado').textContent =
+    `Criado em ${MURAL_EXEMPLO.criadoEm} • Atualizado em ${MURAL_EXEMPLO.atualizadoEm}`;
+
+  document.getElementById('detTotal').textContent = MURAL_EXEMPLO.total;
+  document.getElementById('detTextos').textContent = MURAL_EXEMPLO.textos;
+  document.getElementById('detFotos').textContent = MURAL_EXEMPLO.fotos;
+  document.getElementById('detVideos').textContent = MURAL_EXEMPLO.videos;
+
+  // guardar sala selecionada para o botão "Abrir modo TV"
+  document.getElementById('btnModoTv').dataset.salaId = salaId;
+}
+
+function limparDetalhes(){
+  document.getElementById('detailsTitle').textContent = 'Nenhum mural selecionado';
+  document.getElementById('detailsSub').textContent =
+    'Escolha um mural em alguma TV para ver os detalhes.';
+  document.getElementById('detailsBadge').style.display = 'none';
+  document.getElementById('detailsMain').style.display = 'none';
+  document.getElementById('detailsFooter').style.display = 'none';
+}
+
+// Clique em "Ver detalhes" – abre o mural COMPLETO na mesma aba
+document.getElementById('roomsContainer').addEventListener('click',(ev)=>{
+  const btn = ev.target.closest('[data-detalhes]');
+  if(btn){
+    // aqui você aponta para o projeto da família
+    window.location.href = `../mural/mural.html?id=${MURAL_EXEMPLO.id}`;
+  }
+});
+
+// Botão "Ver mural na área da família" – mesma página do projeto 1
+document.getElementById('btnVerFamilia').addEventListener('click',()=>{
+  window.location.href = `../mural/mural.html?id=${MURAL_EXEMPLO.id}`;
+});
+
+// Botão "Abrir modo TV" – abre tv.html em nova aba
+document.getElementById('btnModoTv').addEventListener('click',function(){
+  const salaId = this.dataset.salaId || '1';
+  const url = `tv.html?id=${MURAL_EXEMPLO.id}&tv=${salaId}`;
+  window.open(url,'_blank');
+});
+</script>
+</body>
+</html>
